@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dr. M3 Education Center & Yoga by Dr. M3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Official site of Dr. Moe Moe Myint (Dr. M3) - STEAM Educator & Yoga Instructor, founder of Dr. M3 Education Center and Yoga by Dr. M3 in Mandalay, Myanmar."
+  />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-elevated: #0b1020;
+      --card: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-strong: #0ea5e9;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.35);
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 22px 60px rgba(15, 23, 42, 0.8);
+      --transition: 0.3s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #1d2a52, transparent 55%),
+        radial-gradient(circle at bottom right, #0f766e, transparent 55%),
+        radial-gradient(circle at top right, #7c3aed, transparent 55%),
+        #020617;
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .bg-orbit {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.55;
+    }
+
+    .bg-orbit::before,
+    .bg-orbit::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow:
+        0 0 40px rgba(56, 189, 248, 0.35),
+        inset 0 0 40px rgba(15, 23, 42, 0.9);
+      animation: spinOrbit 38s linear infinite;
+    }
+
+    .bg-orbit::before {
+      width: 820px;
+      height: 820px;
+      top: -260px;
+      right: -260px;
+    }
+
+    .bg-orbit::after {
+      width: 580px;
+      height: 580px;
+      bottom: -220px;
+      left: -220px;
+      animation-duration: 55s;
+      animation-direction: reverse;
+    }
+
+    @keyframes spinOrbit {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(2, 6, 23, 0.92),
+        rgba(2, 6, 23, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 210deg,
+        #38bdf8,
+        #818cf8,
+        #22c55e,
+        #ec4899,
+        #38bdf8
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 30px rgba(56, 189, 248, 0.9),
+        0 18px 40px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* New: logo image centered inside the round logo */
+    .logo-mark img {
+      position: relative;
+      z-index: 1;
+      max-width: 70%;
+      max-height: 70%;
+      object-fit: contain;
+      border-radius: 999px;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, #0b1120, #020617);
+      opacity: 0.9;
+      z-index: 0;
+    }
+
+    .logo-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .logo-text span {
+      display: block;
+    }
+
+    .logo-text small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 1.4rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 0.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.72rem;
+      transition: color var(--transition);
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      transition: width var(--transition);
+    }
+
+    .main-nav a:hover {
+      color: var(--accent);
+    }
+
+    .main-nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 0;
+      font-size: 1.5rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 3.8rem 0 3.4rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.1fr);
+      gap: 2.7rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+    }
+
+    .hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(2.3rem, 3.1vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      animation: fadeSlideDown 0.8s ease-out both;
+    }
+
+    .hero h1 span {
+      display: inline-block;
+      background: linear-gradient(120deg, #38bdf8, #a855f7, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0 0 1rem;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.6rem;
+      color: #e5e7f3;
+      max-width: 36rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.5rem;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.3rem;
+      transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.16), transparent 55%);
+      transform: translate3d(-40%, 0, 0);
+      transition: transform 0.45s ease-out;
+    }
+
+    .btn:hover::before {
+      transform: translate3d(10%, 0, 0);
+    }
+
+    .btn.primary {
+      background: linear-gradient(120deg, #0ea5e9, #6366f1, #22c55e);
+      color: #f9fafb;
+      box-shadow:
+        0 14px 45px rgba(37, 99, 235, 0.6),
+        0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 22px 70px rgba(37, 99, 235, 0.9),
+        0 0 0 1px rgba(56, 189, 248, 0.55);
+    }
+
+    .btn.outline {
+      border-color: rgba(148, 163, 184, 0.7);
+      color: var(--text);
+      background: radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.9), #020617);
+    }
+
+    .btn.outline:hover {
+      border-color: var(--accent);
+      color: #e5f4ff;
+      transform: translateY(-1px);
+      box-shadow: 0 16px 45px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn.full-width {
+      width: 100%;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .profile-card {
+      position: relative;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.3rem 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% 0, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(circle at 80% 110%, rgba(129, 140, 248, 0.25), transparent 60%);
+      opacity: 0.9;
+      z-index: -1;
+      transform: translate3d(0, 10px, 0);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .profile-photo-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 999px;
+      padding: 3px;
+      background: conic-gradient(
+        from 140deg,
+        #38bdf8,
+        #6366f1,
+        #f97316,
+        #ec4899,
+        #38bdf8
+      );
+      box-shadow:
+        0 0 40px rgba(129, 140, 248, 0.7),
+        0 18px 50px rgba(15, 23, 42, 0.95);
+    }
+
+    .profile-photo-clip {
+      border-radius: inherit;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 10%, #0f172a, #020617);
+      padding: 2px;
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+      display: block;
+      background: #020617;
+    }
+
+    .profile-text h2 {
+      margin: 0 0 0.2rem;
+      font-size: 1.1rem;
+    }
+
+    .profile-text p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.7rem 0 1rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    .badge.accent {
+      border-color: rgba(56, 189, 248, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+    }
+
+    .profile-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.4rem 0 0;
+      font-size: 0.8rem;
+      color: #e5e7f3;
+    }
+
+    .profile-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .section {
+      padding: 3.2rem 0;
+      position: relative;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 60%;
+      max-width: 540px;
+      height: 1px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(148, 163, 184, 0.6), transparent 60%);
+      opacity: 0.8;
+    }
+
+    .section-alt {
+      background: radial-gradient(circle at top, #020617, #020617);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.55rem;
+    }
+
+    .section-header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .section-header span.section-tag {
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #111827, #020617);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem 1.6rem 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 20px 55px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        rgba(56, 189, 248, 0.08),
+        transparent,
+        rgba(129, 140, 248, 0.08)
+      );
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card h3 {
+      margin: 0 0 0.7rem;
+      font-size: 1rem;
+    }
+
+    .card p {
+      margin: 0 0 0.8rem;
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0.3rem 0 0;
+      font-size: 0.86rem;
+      color: #e5e7f3;
+    }
+
+    .list li {
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: 0.3rem;
+    }
+
+    .list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    .note {
+      margin-bottom: 1.5rem;
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.2rem;
+      font-size: 0.88rem;
+      text-align: center;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), #020617);
+      color: #e5e7f3;
+    }
+
+    .note strong {
+      color: var(--accent);
+    }
+
+    .grid-about {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .grid-courses,
+    .grid-curriculum {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .yoga-layout,
+    .contact-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .course-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .course-card-media {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card-media img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition:
+        transform 0.5s ease-out,
+        filter 0.5s ease-out;
+      filter: brightness(0.92);
+    }
+
+    .course-card:hover .course-card-media img {
+      transform: scale(1.05);
+      filter: brightness(1);
+    }
+
+    .course-card-body {
+      padding: 1.3rem 1.5rem 1.35rem;
+    }
+
+    .course-card-body h3 {
+      margin-top: 0;
+    }
+
+    .gallery-note {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+    }
+
+    .gallery-carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: radial-gradient(circle at top left, #111827, #020617);
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .gallery-track {
+      display: flex;
+      transition: transform 0.6s var(--transition);
+      will-change: transform;
+    }
+
+    .gallery-slide {
+      min-width: 100%;
+      padding: 0.9rem 0.9rem 1rem;
+      box-sizing: border-box;
+    }
+
+    .gallery-slide figure {
+      margin: 0;
+    }
+
+    .gallery-slide img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+    }
+
+    .gallery-slide img:hover {
+      transform: scale(1.03);
+      opacity: 0.96;
+    }
+
+    .gallery-slide figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: #e5e7f3;
+    }
+
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: radial-gradient(circle at top, #111827, #020617);
+      color: #e5e7eb;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 1);
+      transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition),
+        color var(--transition);
+    }
+
+    .gallery-arrow-left {
+      left: 0.7rem;
+    }
+
+    .gallery-arrow-right {
+      right: 0.7rem;
+    }
+
+    .gallery-arrow:hover {
+      border-color: rgba(56, 189, 248, 0.9);
+      color: #e0f2fe;
+      box-shadow:
+        0 20px 45px rgba(15, 23, 42, 1),
+        0 0 0 1px rgba(56, 189, 248, 0.7);
+    }
+
+    .gallery-dots {
+      position: absolute;
+      bottom: 0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .gallery-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      cursor: pointer;
+      transition:
+        background var(--transition),
+        transform var(--transition),
+        border-color var(--transition);
+    }
+
+    .gallery-dot.active {
+      background: var(--accent);
+      border-color: rgba(56, 189, 248, 1);
+      transform: scale(1.15);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .lightbox-content {
+      background: radial-gradient(circle at top, #020617, #020617);
+      padding: 1rem 1rem 1.1rem;
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      animation: scaleIn 0.28s ease-out;
+    }
+
+    .lightbox img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 14px;
+      margin-bottom: 0.7rem;
+    }
+
+    .lightbox p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 0.3rem;
+      right: 0.6rem;
+      background: transparent;
+      border: 0;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: color var(--transition), transform var(--transition);
+    }
+
+    .lightbox-close:hover {
+      color: #e5e7eb;
+      transform: scale(1.08);
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 1rem;
+      font-size: 0.9rem;
+      color: #e5e7f3;
+    }
+
+    .contact-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-list a {
+      color: #e5e7f3;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.7);
+      padding-bottom: 1px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .contact-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-row label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.75);
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
+      transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition),
+        transform var(--transition);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(148, 163, 184, 0.85);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.5),
+        0 14px 35px rgba(15, 23, 42, 0.9);
+      background: #020617;
+      transform: translateY(-1px);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .form-status {
+      font-size: 0.78rem;
+      margin-top: 0.3rem;
+      min-height: 1rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      background: #020617;
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 1.4rem 0;
+    }
+
+    .footer-inner {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .scroll-top {
+      position: fixed;
+      right: 1.4rem;
+      bottom: 1.4rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at top, #111827, #020617);
+      color: #e5e7eb;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      box-shadow:
+        0 14px 40px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 1);
+      transition: opacity var(--transition), transform var(--transition),
+        box-shadow var(--transition), border-color var(--transition);
+      z-index: 30;
+      font-size: 1.1rem;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scroll-top:hover {
+      border-color: rgba(56, 189, 248, 0.9);
+      box-shadow:
+        0 22px 60px rgba(15, 23, 42, 1),
+        0 0 0 1px rgba(56, 189, 248, 0.7);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.7s ease-out,
+        transform 0.7s ease-out;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.12s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.22s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.32s;
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .courses-cover {
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+      gap: 1.4rem;
+    }
+
+    .courses-cover-item {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: radial-gradient(circle at top left, #111827, #020617);
+      box-shadow:
+        0 22px 60px rgba(15, 23, 42, 0.98),
+        0 0 0 1px rgba(15, 23, 42, 0.95);
+    }
+
+    .courses-cover-item img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.88);
+      transition:
+        transform 0.6s ease-out,
+        filter 0.6s ease-out;
+    }
+
+    .courses-cover-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(1);
+    }
+
+    .courses-cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(15, 23, 42, 0.9),
+        rgba(15, 23, 42, 0.1)
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .courses-cover-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 0.35rem;
+    }
+
+    .courses-cover-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 0.2rem;
+    }
+
+    .courses-cover-subtitle {
+      font-size: 0.86rem;
+      color: #e5e7eb;
+      max-width: 19rem;
+    }
+
+    .courses-cover-pill {
+      margin-top: 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.9);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+    }
+
+    .courses-cover-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #38bdf8;
+    }
+
+    .partners-section {
+      background: #020617;
+      position: relative;
+    }
+
+    .partners-section::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 60%;
+      max-width: 540px;
+      height: 1px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(148, 163, 184, 0.6), transparent 60%);
+      opacity: 0.8;
+    }
+
+    .partners-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .partners-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .partners-logo {
+      width: 60px;
+      height: 60px;
+      
+      background: #020617;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .partners-logo img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partners-text-main h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.05rem;
+    }
+
+    .partners-text-main p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #d1d5db;
+    }
+
+    .partners-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.6rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(56, 189, 248, 0.9);
+      font-size: 0.72rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+    }
+
+    .partners-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #38bdf8;
+    }
+
+    .partners-services {
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+      color: #e5e7f3;
+    }
+
+    .partners-services ul {
+      padding-left: 1.1rem;
+      margin: 0.35rem 0 0;
+    }
+
+    .partners-services li {
+      margin-bottom: 0.25rem;
+    }
+
+    .partners-card {
+      background: radial-gradient(circle at top left, #111827, #020617);
+      border-radius: 18px;
+      padding: 1.2rem 1.3rem;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .partners-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+    }
+
+    .partners-card p {
+      margin: 0 0 0.7rem;
+      font-size: 0.86rem;
+      color: #d1d5db;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .social-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: #e5e7eb;
+      background: #020617;
+      box-shadow:
+        0 12px 28px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 1);
+      transition:
+        transform 0.25s ease-out,
+        box-shadow 0.25s ease-out,
+        border-color 0.25s ease-out,
+        color 0.25s ease-out,
+        background 0.25s ease-out;
+      animation: iconFloat 3s ease-in-out infinite;
+    }
+
+    .social-icon:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .social-icon:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+    .social-icon:nth-child(4) {
+      animation-delay: 0.6s;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: rgba(56, 189, 248, 0.95);
+      color: #e0f2fe;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 1),
+        0 0 0 1px rgba(56, 189, 248, 0.7);
+    }
+
+    @keyframes iconFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+
+    .social-icon span {
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .courses-cover {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .courses-cover-item img {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+        gap: 2.1rem;
+      }
+
+      .grid-about {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-courses,
+      .grid-curriculum {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .yoga-layout,
+      .contact-layout,
+      .partners-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        padding-top: 2.7rem;
+      }
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .profile-card {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        align-items: center;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 1.3rem;
+        flex-direction: column;
+        background: radial-gradient(circle at top, #020617, #020617);
+        padding: 0.7rem 1.2rem 0.85rem;
+        border-radius: 0 0 18px 18px;
+        box-shadow:
+          0 18px 46px rgba(15, 23, 42, 1),
+          0 0 0 1px rgba(15, 23, 42, 1);
+        transform-origin: top right;
+        transform: scale(0.9) translateY(-8px);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity var(--transition),
+          transform var(--transition);
+      }
+
+      .main-nav.open {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        pointer-events: auto;
+      }
+
+      .grid-courses,
+      .grid-curriculum {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .gallery-slide img {
+        height: 210px;
+      }
+
+      .gallery-arrow {
+        width: 30px;
+        height: 30px;
+      }
+
+      .section {
+        padding: 2.6rem 0;
+      }
+
+      .scroll-top {
+        right: 1rem;
+        bottom: 1rem;
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .logo-text {
+        font-size: 0.82rem;
+      }
+
+      .logo-mark {
+        width: 32px;
+        height: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbit"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-mark">
+          <!-- Replace drm3-logo.png with your real logo filename -->
+          <img src="logo.webp" alt="Dr. M3 Education Center logo" />
+        </div>
+        <div class="logo-text">
+          <span>Dr. M3 Education Center</span>
+        </div>
+      </div>
+
+      <!-- NAV -->
+      <nav class="main-nav" id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#yoga">Yoga</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text reveal">
+          <p class="eyebrow">Mandalay • Myanmar • STEAM &amp; Yoga</p>
+          <h1>
+            Dr. Moe Moe Myint<br />
+            <span>STEAM Educator &amp; Yoga Instructor</span>
+          </h1>
+
+          <div class="hero-actions">
+            <a href="#courses" class="btn primary"><span>Explore Trainings</span></a>
+            <a href="#contact" class="btn outline"><span>Book a Workshop</span></a>
+          </div>
+
+          <div class="hero-meta">
+            <span>Ph.D. in Information Technology (2015)</span>
+            <span>15+ years teaching &amp; research</span>
+            <span>Certified Yoga &amp; Kids Yoga Teacher</span>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal reveal-delay-1">
+          <div class="profile-top">
+            <div class="profile-photo-wrap">
+              <div class="profile-photo-clip">
+                <!-- Replace src with your real profile photo -->
+                <img
+                  src="mmm.jpg"
+                  alt="Dr. Moe Moe Myint profile photo"
+                  class="profile-photo"
+                />
+              </div>
+            </div>
+            <div class="profile-text">
+              <h2>Dr. Moe Moe Myint</h2>
+              <p>Founder • STEAM Educator • Yoga Instructor</p>
+            </div>
+          </div>
+
+          <div class="badge-row">
+            <span class="badge accent">Dr. M3 Education Center</span>
+            <span class="badge">Yoga by Dr. M3</span>
+          </div>
+
+          <ul class="profile-list">
+            <li>
+              <span class="profile-dot"></span>
+              <span>Ph.D. in Information Technology • Certified in ECCD, Montessori, OBE &amp; Academic QA</span>
+            </li>
+            <li>
+              <span class="profile-dot"></span>
+              <span>100-hr Intensive Ashtanga Yoga TTC • 72-hr Kids Yoga TTC</span>
+            </li>
+            <li>
+              <span class="profile-dot"></span>
+              <span>Yoga Training for Trauma, Depression &amp; Anxiety</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Gallery</span>
+          <h2>Learning in Action</h2>
+          <p>Courses • Curriculum • School Activities</p>
+        </div>
+
+        <div class="gallery-carousel reveal reveal-delay-1">
+          <div class="gallery-track" id="galleryTrack"></div>
+
+          <button
+            class="gallery-arrow gallery-arrow-left"
+            id="galleryPrev"
+            aria-label="Previous photo"
+            type="button"
+          >
+            ‹
+          </button>
+          <button
+            class="gallery-arrow gallery-arrow-right"
+            id="galleryNext"
+            aria-label="Next photo"
+            type="button"
+          >
+            ›
+          </button>
+
+          <div class="gallery-dots" id="galleryDots"></div>
+        </div>
+      </div>
+
+      <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+          <button class="lightbox-close" id="lightboxClose" aria-label="Close image">
+            ×
+          </button>
+          <img src="" alt="Expanded gallery image" id="lightboxImage" />
+          <p id="lightboxCaption"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">About</span>
+          <h2>About Dr. M3</h2>
+          <p>STEAM • Yoga • Mindfulness • Community Impact</p>
+        </div>
+
+        <div class="grid-about">
+          <div class="card reveal reveal-delay-1">
+            <h3>Education &amp; Credentials</h3>
+            <ul class="list">
+              <li>Ph.D. in Information Technology (2015)</li>
+              <li>Certified ECCD &amp; Curriculum Development</li>
+              <li>Certified Montessori Education</li>
+              <li>Certified Outcome-Based Education &amp; Academic Quality Assurance</li>
+              <li>Certified 100-Hr Intensive Ashtanga Yoga TTC</li>
+              <li>Certified 72-Hr Kids Yoga TTC</li>
+              <li>Certified Yoga Teacher Training for Trauma, Depression &amp; Anxiety</li>
+            </ul>
+          </div>
+
+          <div class="card reveal reveal-delay-2">
+            <h3>Professional Role</h3>
+            <p>
+              Over <strong>15 years of teaching and research experiences</strong>, working across
+              higher education, teachers' training, and curriculum design.
+            </p>
+            <p>
+              Founded <strong>Dr. M3 Education Center</strong> in March 2022, with a focus on
+              STEAM for young learners and teachers, and <strong>Yoga by Dr. M3</strong> in April 2024,
+              integrating Yoga &amp; Mindfulness in STEAM education.
+            </p>
+          </div>
+
+          <div class="card reveal reveal-delay-1">
+            <h3>Research Interests</h3>
+            <ul class="list">
+              <li>Image Processing &amp; Embedded Systems</li>
+              <li>Machine Learning &amp; Pattern Recognition</li>
+              <li>Biomedical Engineering</li>
+              <li>Outcome-Based Education (OBE)</li>
+            </ul>
+          </div>
+
+          <div class="card reveal reveal-delay-2">
+            <h3>Awards &amp; Volunteer Work</h3>
+            <ul class="list">
+              <li>
+                Operation Management Teaching Excellence Award,
+                IEOM Conference, Singapore (2021)
+              </li>
+              <li>
+                Awards for research contributions &amp; adult literacy programs
+              </li>
+              <li>Adult literacy programs in rural villages</li>
+              <li>Fundraising for water in drought-affected areas</li>
+              <li>COVID-19 prevention efforts</li>
+              <li>“Sharing is Caring” programme for orphanage schools</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Courses</span>
+          <h2>Teachers’ Trainings are as follows:</h2>
+          <p>Dr. M3 Education Center • Mandalay</p>
+        </div>
+
+        
+
+        <div class="note reveal">
+          <p>
+            Dr. M3 Education Center တွင် <strong>individual special class</strong> များ
+            တက်ရောက်ချင်ပါက အချိန်ညှိနှိုင်းဖြင့် တက်ရောက်နိုင်ပြီး၊ ကျောင်း Training များအတွက်
+            အသေးစိတ် ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။
+          </p>
+        </div>
+
+        <div class="grid-courses">
+          <div class="card course-card reveal reveal-delay-1">
+            <div class="course-card-media">
+              <img
+                src="course1.jpg"
+                alt="STEAM course teachers’ training at Dr. M3 Education Center"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Teachers’ Training for STEAM Course</h3>
+              <p>
+                Practical training to implement STEAM in classrooms with project-based learning.
+              </p>
+              <ul class="list">
+                <li>Basic to Intermediate Level</li>
+                <li>Advanced Level</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-2">
+            <div class="course-card-media">
+              <img
+                src="course2.jpg"
+                alt="Creative maths training aligned with Cambridge Mathematics"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Creative Maths Teachers (Cambridge)</h3>
+              <p>
+                Modern, creative maths teaching strategies aligned with Cambridge Mathematics.
+              </p>
+              <ul class="list">
+                <li>Lower Primary Level</li>
+                <li>Upper Primary Level</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-3">
+            <div class="course-card-media">
+              <img
+                src="course3.jpg"
+                alt="Science teachers’ hands-on training"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Science Teachers’ Training</h3>
+              <p>Hands-on, inquiry-based science learning for young learners.</p>
+              <ul class="list">
+                <li>Lower Primary Level</li>
+                <li>Upper Primary Level</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-1">
+            <div class="course-card-media">
+              <img
+                src="course4.jpg"
+                alt="Engineering for kids with design challenges"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Engineering for Kids</h3>
+              <p>
+                Design challenges and engineering projects that build problem solving skills.
+              </p>
+              <ul class="list">
+                <li>Basic to Advanced Courses</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-2">
+            <div class="course-card-media">
+              <img
+                src="course5.jpg"
+                alt="Children learning coding with unplugged and visual tools"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Coding for Kids</h3>
+              <p>Age-appropriate coding using unplugged activities and visual tools.</p>
+              <ul class="list">
+                <li>Lower Primary Level</li>
+                <li>Upper Primary Level</li>
+                <li>Secondary Level</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-3">
+            <div class="course-card-media">
+              <img
+                src="course6.jpg"
+                alt="Yoga and mindfulness workshops for teachers"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Yoga &amp; Mindfulness Workshops</h3>
+              <p>
+                Teachers’ Training / Workshops focused on <strong>Yoga &amp; Mindfulness</strong>
+                integration into daily teaching.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="curriculum" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Curriculum</span>
+          <h2>Ready-to-Teach STEAM Curriculum</h2>
+          <p>For Schools &amp; Learning Centers</p>
+        </div>
+
+        <div class="note reveal">
+          <p>
+            ကျောင်းများအတွက် <strong>Ready to teach</strong> သင်ကြားနိုင်အောင် သီးသန့်ပြုစုထားသည့်
+            <strong>𝐒𝐓𝐄𝐀𝐌 𝐂𝐮𝐫𝐫𝐢𝐜𝐮𝐥𝐮𝐦</strong> များကို မှာယူနိုင်ပါပြီ...
+          </p>
+          <p>
+            Preorder <strong>တပတ် ကြိုမှာပေးပါရန်...</strong>
+          </p>
+        </div>
+
+        <div class="grid-curriculum">
+          <div class="card course-card reveal reveal-delay-1">
+            <div class="course-card-media">
+              <img
+                src="curi1.jpg"
+                alt="Preschool STEAM Curriculum (Under 5 years)"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Preschool STEAM Curriculum</h3>
+              <p>Under 5 years – playful STEAM activities for early childhood learning.</p>
+              <ul class="list">
+                <li>Hands-on sensory STEAM activities</li>
+                <li>Simple science &amp; creative play</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-2">
+            <div class="course-card-media">
+              <img
+                src="curi2.jpg"
+                alt="Lower Primary Level STEAM Curriculum"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Lower Primary Level</h3>
+              <p>STEAM Curriculum for young learners starting primary school.</p>
+              <ul class="list">
+                <li>Integrated Science, Maths &amp; Art</li>
+                <li>Simple engineering challenges</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-3">
+            <div class="course-card-media">
+              <img
+                src="curi3.jpg"
+                alt="Upper Primary Level STEAM Curriculum"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Upper Primary Level</h3>
+              <p>Deeper STEAM projects for upper primary students.</p>
+              <ul class="list">
+                <li>Project-based learning units</li>
+                <li>Critical thinking activities</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-1">
+            <div class="course-card-media">
+              <img
+                src="curi4.jpg"
+                alt="Secondary Level STEAM Curriculum"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Secondary Level</h3>
+              <p>STEAM Curriculum tailored for teens and secondary school.</p>
+              <ul class="list">
+                <li>Inquiry-based science &amp; technology</li>
+                <li>Interdisciplinary projects</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-2">
+            <div class="course-card-media">
+              <img
+                src="curi5.jpg"
+                alt="Advanced Level STEAM Curriculum"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Advanced Level STEAM</h3>
+              <p>For advanced learners &amp; enrichment programs.</p>
+              <ul class="list">
+                <li>Higher-order problem solving</li>
+                <li>Advanced project challenges</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-3">
+            <div class="course-card-media">
+              <img
+                src="curi6.jpg"
+                alt="Summer / 3 Months STEAM courses (Level 1–3)"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Summer / 3 Months STEAM</h3>
+              <p>Level 1, 2, 3 short courses for intensive STEAM learning.</p>
+              <ul class="list">
+                <li>Summer &amp; holiday programs</li>
+                <li>Level 1–3 structured modules</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-1">
+            <div class="course-card-media">
+              <img
+                src="curi7.jpg"
+                alt="Coding for Kids curriculum"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Coding for Kids</h3>
+              <p>Unplugged coding, ScratchJr &amp; Scratch programming lessons.</p>
+              <ul class="list">
+                <li>Unplugged Coding</li>
+                <li>ScratchJr &amp; Scratch Programming</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-2">
+            <div class="course-card-media">
+              <img
+                src="curi8.jpg"
+                alt="3D Modelling curriculum"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>3D Modelling</h3>
+              <p>Introduction to 3D design for students.</p>
+              <ul class="list">
+                <li>Basic 3D design concepts</li>
+                <li>Student-friendly projects</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-3">
+            <div class="course-card-media">
+              <img
+                src="curi9.jpg"
+                alt="STEAM Challenge Puzzles curriculum"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>STEAM Challenge Puzzles</h3>
+              <p>STEAM-based puzzles that grow logical &amp; creative thinking.</p>
+              <ul class="list">
+                <li>Logic &amp; reasoning challenges</li>
+                <li>Fun class or club activities</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-1">
+            <div class="course-card-media">
+              <img
+                src="curi10.jpg"
+                alt="Yoga & Mindfulness in STEAM Education curriculum"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Yoga &amp; Mindfulness in STEAM</h3>
+              <p>Integrating calm, focus and well-being into STEAM lessons.</p>
+              <ul class="list">
+                <li>Mindful classroom activities</li>
+                <li>Yoga-inspired STEAM sessions</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card course-card reveal reveal-delay-2">
+            <div class="course-card-media">
+              <img
+                src="curi11.jpg"
+                alt="Engineering for Kids curriculum"
+              />
+            </div>
+            <div class="course-card-body">
+              <h3>Engineering for Kids</h3>
+              <p>Projects focused on designing, building and testing ideas.</p>
+              <ul class="list">
+                <li>Age-appropriate engineering labs</li>
+                <li>Design–build challenges</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="yoga" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Yoga</span>
+          <h2>Yoga by Dr. M3</h2>
+          <p>Yoga &amp; Mindfulness in Education</p>
+        </div>
+
+        <div class="yoga-layout">
+          <div class="card reveal reveal-delay-1">
+            <h3>Yoga for Teachers &amp; Adults</h3>
+            <p>
+              Sessions designed to support <strong>well-being, focus, and resilience</strong>
+              for educators and professionals.
+            </p>
+            <ul class="list">
+              <li>Stress management for educators</li>
+              <li>Mindful breathing &amp; relaxation practices</li>
+              <li>Posture &amp; mobility for long teaching hours</li>
+            </ul>
+          </div>
+
+          <div class="card reveal reveal-delay-2">
+            <h3>Kids’ Yoga &amp; Mindfulness</h3>
+            <p>
+              Age-appropriate yoga combined with STEAM activities to help children
+              learn with calmness, curiosity, and confidence.
+            </p>
+            <ul class="list">
+              <li>Certified Kids Yoga training</li>
+              <li>Mindfulness activities during STEAM lessons</li>
+              <li>Classroom-friendly yoga routines</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLABORATION SECTION -->
+    <section id="partners" class="section partners-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Collaboration</span>
+          <h2>Trusted with Zero To Analyst Institute</h2>
+          <p>Data Analysis • Data Science • Business Dashboard Services</p>
+        </div>
+
+        <div class="partners-inner">
+          <div class="reveal reveal-delay-1">
+            <div class="partners-logo-wrap">
+              <div class="partners-logo">
+                <!-- Replace with real Zero To Analyst Institute logo -->
+                <img src="zta_logo.webp" alt="Zero To Analyst Institute logo" />
+              </div>
+              <div class="partners-text-main">
+                <h3>Zero To Analyst Institute</h3>
+                <p>
+                  Collaborating with <strong>Zero To Analyst Institute</strong> to provide
+                  professional <strong>data analyst, data science, and business dashboard</strong> services.
+                </p>
+              </div>
+            </div>
+
+            <div class="partners-badge">
+              <span class="partners-dot"></span>
+              <span>Data &amp; Dashboard Partner</span>
+            </div>
+
+            <div class="partners-services">
+              <p>Services available for schools, businesses and education projects:</p>
+              <ul>
+                <li>Data analysis for education &amp; business decisions</li>
+                <li>Interactive data dashboards &amp; reports</li>
+                <li>Data science support for research and projects</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="partners-card reveal reveal-delay-2">
+            <h4>Connect with Zero To Analyst Institute</h4>
+            <p>
+              For data projects, dashboards and collaborations, you can contact
+              <a href="https://www.facebook.com/profile.php?id=61583111326487&sk=about"
+                style="text-decoration:none; color:#1877F2; font-weight:bold;">
+                Zero To Analyst Institute
+              </a>
+
+            </p>
+
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & ENROLLMENT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Contact</span>
+          <h2>Contact &amp; Enrollment</h2>
+          <p>Training • Workshops • Curriculum Orders</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="card reveal reveal-delay-1">
+            <h3>Get in Touch</h3>
+            <p>
+              For individual special classes, teachers’ training, school workshops
+              and STEAM curriculum orders, please contact:
+            </p>
+            <ul class="contact-list">
+              <li><strong>Location:</strong> Mandalay, Myanmar</li>
+              <li>
+                <strong>Phone:</strong>
+                <!-- Replace with your real number -->
+                <a href="tel:+959966663683">+95-9-966-663-683</a>
+              </li>
+              <li>
+                <strong>Email:</strong>
+                <!-- Main public email -->
+                <a href="mailto:moemoemyint86.mdy@gmail.com">moemoemyint86.mdy@gmail.com</a>
+              </li>
+            </ul>
+
+            <h4 style="margin-top:1.1rem; font-size:0.92rem;">Reach Us Online</h4>
+            <div class="social-links" style="margin-top:0.4rem; margin-bottom:0.8rem;">
+              <!-- Facebook Page -->
+              <a
+                href="https://www.facebook.com/drm3educenter?mibextid=ZbWKwL"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="Dr. M3 Education Center on Facebook"
+              >
+                <span>f</span>
+              </a>
+
+              <!-- LinkedIn (replace with real profile/page) -->
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="Dr. M3 on LinkedIn"
+              >
+                <span>in</span>
+              </a>
+
+
+              <!-- Viber -->
+            <a href="viber://chat?number=%2B959966663683"
+              class="social-icon"
+              aria-label="Chat with us on Viber">
+              V
+            </a>
+
+               
+              </a>
+            </div>
+
+            <p class="contact-note">
+              *အချိန်ညှိနှိုင်းရန် ဖုန်း/Online မှတဆင့် ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။
+            </p>
+          </div>
+
+          <div class="card reveal reveal-delay-2">
+            <h3>Quick Inquiry Form</h3>
+            <form
+              class="contact-form"
+              id="contactForm"
+              action="https://formsubmit.co/moemoemyint86.mdy@gmail.com"
+              method="POST"
+            >
+              <!-- FormSubmit settings -->
+              <input
+                type="hidden"
+                name="_subject"
+                value="New inquiry from Dr. M3 Education Center website"
+              />
+              <input type="hidden" name="_captcha" value="false" />
+              <!-- Optional: redirect to a thank-you page
+              <input type="hidden" name="_next" value="https://your-website-url.com/thank-you.html" />
+              -->
+
+              <div class="form-row">
+                <label for="name">Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="Your full name"
+                  required
+                />
+              </div>
+              <div class="form-row">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="your@email.com"
+                  required
+                />
+              </div>
+              <div class="form-row">
+                <label for="interest">I’m interested in</label>
+                <select id="interest" name="interest">
+                  <option value="steam">STEAM Teachers’ Training</option>
+                  <option value="curriculum">STEAM Curriculum for School</option>
+                  <option value="yoga-teachers">Yoga for Teachers</option>
+                  <option value="kids-yoga">Kids’ Yoga &amp; Mindfulness</option>
+                  <option value="zta-institute">Zero To Analyst Institute</option>
+                  <option value="other">Others / Special Class</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  placeholder="Please share your preferred dates, school name, or questions."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn primary full-width">
+                <span>Send Inquiry</span>
+              </button>
+              <p class="form-status" id="formStatus"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        © <span id="year"></span> Dr. M3 Education Center &amp; Yoga by Dr. M3.
+        All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+
+  <script>
+    const navToggle = document.getElementById("navToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    if (navToggle && mainNav) {
+      navToggle.addEventListener("click", () => {
+        mainNav.classList.toggle("open");
+      });
+
+      mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mainNav.classList.remove("open");
+        });
+      });
+    }
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    const galleryData = [
+      {
+        src: "photo1.jpg",
+        full: "photo1.jpg",
+        caption: "Teachers’ Training For STEAM Course",
+      },
+      {
+        src: "photo2.jpg",
+        full: "photo2.jpg",
+        caption: "Teachers’ Training For Cambridge Maths",
+      },
+      {
+        src: "photo3.jpg",
+        full: "photo3.jpg",
+        caption: "Teachers’ Training For STEAM Course",
+      },
+      {
+        src: "photo4.jpg",
+        full: "photo4.jpg",
+        caption: "Teachers’ Training For STEAM Course",
+      },
+      {
+        src: "photo5.jpg",
+        full: "photo4.jpg",
+        caption: "Teachers’ Training For Cambridge Maths",
+      },
+      {
+        src: "photo6.jpg",
+        full: "photo4.jpg",
+        caption: "Teachers’ Training For STEAM Course",
+      },
+      {
+        src: "photo7.jpg",
+        full: "photo4.jpg",
+        caption: "Teachers’ Training For Yoga & Mindfullness",
+      },
+      {
+        src: "photo8.jpg",
+        full: "photo4.jpg",
+        caption: "Teachers’ Training For Yoga & Mindfullness",
+      },
+      {
+        src: "photo9.jpg",
+        full: "photo4.jpg",
+        caption: "Teachers’ Training For Yoga & Mindfullness",
+      },
+      {
+        src: "photo10.jpg",
+        full: "photo4.jpg",
+        caption: "Teachers’ Training For Yoga & Mindfullness",
+      },
+    ];
+
+    const galleryTrack = document.getElementById("galleryTrack");
+    const galleryPrev = document.getElementById("galleryPrev");
+    const galleryNext = document.getElementById("galleryNext");
+    const galleryDots = document.getElementById("galleryDots");
+
+    let currentSlide = 0;
+    let galleryTimer;
+
+    if (galleryTrack && galleryDots && galleryData.length) {
+      galleryData.forEach((item, index) => {
+        const slide = document.createElement("div");
+        slide.className = "gallery-slide";
+
+        slide.innerHTML = `
+          <figure>
+            <img
+              src="${item.src}"
+              alt="${item.caption}"
+              data-full="${item.full}"
+            />
+            <figcaption>${item.caption}</figcaption>
+          </figure>
+        `;
+
+        galleryTrack.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.className = "gallery-dot";
+        if (index === 0) dot.classList.add("active");
+        dot.setAttribute("type", "button");
+        dot.addEventListener("click", () => goToSlide(index, true));
+        galleryDots.appendChild(dot);
+      });
+
+      galleryTrack.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("click", () => {
+          const src = img.getAttribute("data-full") || img.src;
+          const captionText =
+            img.closest("figure")?.querySelector("figcaption")?.textContent || "";
+          if (lightbox && lightboxImage && lightboxCaption) {
+            lightboxImage.src = src;
+            lightboxCaption.textContent = captionText;
+            lightbox.classList.add("open");
+          }
+        });
+      });
+    }
+
+    function goToSlide(index, stopAuto = false) {
+      if (!galleryTrack) return;
+      const total = galleryData.length;
+      currentSlide = (index + total) % total;
+      const offset = -currentSlide * 100;
+      galleryTrack.style.transform = `translateX(${offset}%)`;
+
+      if (galleryDots) {
+        galleryDots.querySelectorAll(".gallery-dot").forEach((dot, i) => {
+          dot.classList.toggle("active", i === currentSlide);
+        });
+      }
+
+      if (stopAuto) {
+        clearInterval(galleryTimer);
+        startAutoSlide();
+      }
+    }
+
+    if (galleryPrev) {
+      galleryPrev.addEventListener("click", () => goToSlide(currentSlide - 1, true));
+    }
+    if (galleryNext) {
+      galleryNext.addEventListener("click", () => goToSlide(currentSlide + 1, true));
+    }
+
+    function startAutoSlide() {
+      galleryTimer = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 5000);
+    }
+
+    if (galleryData.length) {
+      startAutoSlide();
+    }
+
+    if (lightboxClose && lightbox) {
+      lightboxClose.addEventListener("click", () => {
+        lightbox.classList.remove("open");
+      });
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.remove("open");
+        }
+      });
+    }
+
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    if (contactForm && formStatus) {
+      contactForm.addEventListener("submit", () => {
+        formStatus.textContent = "Sending your inquiry...";
+      });
+    }
+
+    const yearSpan = document.getElementById("year");
+    if (yearSpan) {
+      yearSpan.textContent = new Date().getFullYear();
+    }
+
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    const showAfter = 260;
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY || window.pageYOffset;
+      if (scrollTopBtn) {
+        if (y > showAfter) {
+          scrollTopBtn.classList.add("visible");
+        } else {
+          scrollTopBtn.classList.remove("visible");
+        }
+      }
+    });
+
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.15,
+        }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("show"));
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
